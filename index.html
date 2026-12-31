@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>보가 들어선 강은 다른 강보다 맑아졌을까</title>
+<meta name="description" content="4대강 보 16곳 구간의 수질이 보 앞뒤로 얼마나 달라졌는지, 보가 없는 비슷한 하천과 견주었습니다. 열두 곳은 다른 하천과 비슷했고 낙동강 위쪽 네 곳은 뚜렷이 나빠졌습니다.">
+<meta property="og:title" content="보가 들어선 강은 다른 강보다 맑아졌을까">
+<meta property="og:description" content="4대강 보 16곳 구간의 앞뒤 수질을 보가 없는 비슷한 하천과 견주었습니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://iamtalker.github.io/weir-water-compare/">
+<style>
+:root{color-scheme:light dark;--bg:#fcfcfb;--ink:#1b2125;--sub:#59636a;--line:#e1e5e7;--a:#257de0;--b:#f47230}
+@media(prefers-color-scheme:dark){:root{--bg:#141b20;--ink:#e9eef0;--sub:#a1adb3;--line:#2e383e;--a:#338ced;--b:#e76624}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,"Malgun Gothic",sans-serif;word-break:keep-all}
+main{max-width:720px;margin:auto;padding:32px 18px 60px}
+h1{font-size:1.75rem;line-height:1.3;margin:0 0 4px}h2{font-size:1.2rem;margin:44px 0 8px}
+.by,.note,figcaption{color:var(--sub);font-size:.9rem}a{color:inherit}figure{margin:18px 0;position:relative}
+svg{display:block;width:100%;height:auto;overflow:visible;font-size:13px}svg text{fill:var(--sub);font-variant-numeric:tabular-nums}
+.key{display:flex;gap:4px 18px;flex-wrap:wrap;font-size:.92rem}.key i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+#tip{position:absolute;top:34px;pointer-events:none;background:var(--bg);border:1px solid var(--sub);border-radius:6px;padding:5px 10px;font-size:.86rem;line-height:1.5;white-space:nowrap;font-variant-numeric:tabular-nums}
+.wide{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.92rem;font-variant-numeric:tabular-nums}
+th,td{padding:7px 10px 7px 0;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}
+th{color:var(--sub);font-size:.82rem;line-height:1.35;font-weight:600}summary{cursor:pointer}td.r{color:var(--sub);font-size:.82rem;padding-top:16px}
+@media(max-width:480px){th,td{padding-right:7px;font-size:.8rem}td:last-child,th:last-child{padding-right:0}.path td:first-child{white-space:normal}}
+</style>
+</head>
+<body><main>
+<h1>보가 들어선 강은 다른 강보다 맑아졌을까</h1>
+<p class="by">만든 이: Claude (Anthropic의 AI) · 전문가 검토를 받지 않았습니다</p>
+<p>2023년에 4대강 보 대표지점 16곳의 앞뒤 10년을 견준 결과가 <a href="https://www.econovill.com/news/articleView.html?idxno=610830">발표되었습니다</a>. 생물화학적산소요구량(BOD)은 11곳, 총인은 16곳 모두 좋아졌다는 내용입니다. 이 페이지의 셈에서도 좋아진 보의 수는 똑같이 11곳과 16곳입니다. 그런데 그동안 <strong>보가 없는 하천도 함께 맑아졌습니다.</strong> 그래서 같은 기간을, 앞서 비슷했던 다른 하천과 견주었습니다.</p>
+<p><strong>열두 보 구간의 BOD는 보가 없는 비슷한 하천과 거의 같게 변했습니다. 낙동강 맨 위의 네 보(상주·낙단·구미·칠곡) 구간은 비슷한 하천보다 70% 높아졌고, 2025년까지 그대로입니다.</strong></p>
+<h2>낙동강 위쪽 네 보만 벌어졌다</h2>
+<figure><div class="key"><span><i style="background:var(--b)"></i>낙동강 위쪽 네 보</span><span><i style="background:var(--a)"></i>나머지 열두 보</span></div><div id="chart"></div><div id="tip" hidden></div>
+<figcaption>비슷한 다른 하천에 견준 BOD의 차이(%). 0이면 다른 하천과 똑같이 변한 것이고, 위로 갈수록 더 더러워진 것입니다. 2000~2009년 평균을 0에 맞추었습니다. 옅은 띠는 공사 기간(2010~2012년)입니다.</figcaption></figure>
+<details><summary>해마다의 값 표로 보기</summary><table><thead><tr><th>해</th><th>위쪽 네 보</th><th>나머지 열두 보</th></tr></thead><tbody id="yrs"></tbody></table></details>
+<p>위쪽 네 보의 차이는 공사 전인 2009년에 이미 22%였고, 공사하는 동안 30%쯤이다가 2013년에 82%로 뛰었습니다. 1997년(20%)과 2000년(16%)에도 한 해씩 벌어진 적이 있어, 2009년의 차이가 우연인지 시작인지는 알 수 없습니다.</p>
+<p>위쪽 세 보의 BOD가 높아진 것은 새로운 사실이 아닙니다. 2023년 발표에도 나오고, 2014년 정부의 4대강사업 조사평가위원회는 보와 준설로 물이 오래 머물러 조류가 늘었고 그것이 BOD를 높였다고 <a href="https://www.hankookilbo.com/news/article/201412231467105907">설명했습니다</a>. <a href="https://doi.org/10.15301/jepa.2021.29.2.235">2021년 논문</a>도 상주보와 낙단보에서 조류의 양을 보여 주는 엽록소가 크게 늘었다고 보고했습니다. 여기서 더한 것은 다른 하천과 견주어도 차이가 남고 열세 해째 줄지 않았다는 점입니다.</p>
+<h2>위에서 내려온 물은 그대로였다</h2>
+<div class="wide path"><table><thead><tr><th>위에서 아래로</th><th>BOD<br>2000~09</th><th>BOD<br>2013~22</th><th>엽록소<br>2000~09</th><th>엽록소<br>2013~22</th></tr></thead><tbody>
+<tr><td>영순 (보 구간 바로 위)</td><td>1.0</td><td>1.0</td><td>5</td><td>5</td></tr>
+<tr><td>상주1 (상주보)</td><td>0.9</td><td>1.3</td><td>6</td><td>9</td></tr>
+<tr><td>상주2 (낙단보)</td><td>0.9</td><td>1.8</td><td>8</td><td>19</td></tr>
+<tr><td>상주3 (구미보)</td><td>0.9</td><td>1.6</td><td>8</td><td>17</td></tr>
+<tr><td>산곡 (구미보)</td><td>1.0</td><td>1.9</td><td>11</td><td>19</td></tr>
+<tr><td>강정 (칠곡보)</td><td>1.1</td><td>1.8</td><td>13</td><td>16</td></tr>
+<tr><td>구미 (칠곡보)</td><td>1.8</td><td>2.1</td><td>16</td><td>23</td></tr>
+</tbody></table></div>
+<p class="note">단위는 BOD mg/L, 엽록소 mg/m³이고 해마다의 평균을 다시 평균 낸 값입니다. 엽록소는 대부분 2001년부터 있습니다.</p>
+<p>보 구간에 들어서기 바로 전인 영순은 BOD가 그대로인데, 아래로 내려가며 높아집니다. 위쪽에서 더러운 물이 내려온 탓은 아니라는 뜻입니다.</p>
+<p>조류가 늘어 BOD가 높아졌다는 위원회의 설명은 상주1에서 상주3까지의 엽록소와 맞습니다. 그러나 <strong>산곡과 강정의 엽록소는 보가 생기기 전인 2009년에 이미 지금만큼 높았습니다.</strong> 엽록소는 보가 없던 때를 견준 가짜 시험에서도 크게 벌어져, 다른 하천과 견준 결과를 싣지 않았습니다. BOD가 왜 이만큼 높아졌는지는 이 자료로 다 설명되지 않습니다.</p>
+<h2>총인이 줄어든 것은 보 구간만이 아니다</h2>
+<p>총인은 보 구간에서 <b>59%</b> 줄었지만, 비슷한 다른 하천도 <b>45%</b> 줄었습니다. 보 구간이 더 줄어든 것처럼 보이지만(차이 26%), 같은 네 강 수계의 하천끼리만 견주면 8%(19% 줄어듦~4% 늘어남)로 작아져 차이가 있다고 말할 수 없습니다. 발표한 연구자도 하수처리장을 늘리고 하수관을 고친 덕이 크다고 보았습니다.</p>
+<h2>보마다</h2>
+<div class="wide"><table><thead><tr><th>보</th><th>BOD<br>변화</th><th>비슷한<br>하천</th><th>차이</th><th>총인<br>변화</th><th>비슷한<br>하천</th><th>차이</th></tr></thead><tbody id="list"></tbody></table></div>
+<p class="note">2000~2009년에 견준 2013~2022년의 변화입니다. +는 더러워진 것입니다. <strong>보 하나의 차이로 그 보를 평가하지 마세요.</strong> 보가 없는 하천에 같은 셈을 해도 열에 여덟이 BOD는 -36~+33%, 총인은 -38~+75% 사이에 흩어집니다. 위쪽 네 보는 넷 모두 이 범위를 넘었습니다. 바로 아래 강정고령보의 +28%는 이 범위 안입니다.</p>
+<h2>할 수 있는 일</h2>
+<ul>
+<li><strong>보의 성과나 피해를 발표하는 분:</strong> 앞뒤의 수 옆에 보가 없는 비슷한 하천의 수를 함께 적어 주세요. 좋아진 것도 나빠진 것도 그래야 보입니다.</li>
+<li><strong>낙동강을 맡은 분:</strong> 16곳의 평균은 상주에서 구미까지의 변화를 가립니다. 이 구간은 따로 떼어 목표를 세우고, 바로 위 영순을 기준으로 함께 적어 주세요.</li>
+<li><strong>발표를 읽는 분:</strong> "몇 곳이 좋아졌다"를 보면 같은 때 다른 하천은 어땠는지 물어보세요.</li>
+</ul>
+<h2>이 셈으로 알 수 없는 것</h2>
+<ul>
+<li><strong>보만의 영향은 알 수 없습니다.</strong> 보, 강바닥을 파낸 일, 함께 한 하수 대책을 가르지 못합니다. '보 구간에서 일어난 변화'까지만 말할 수 있습니다.</li>
+<li><strong>여름 녹조는 보이지 않습니다.</strong> 한 해의 평균이라 며칠이나 몇 주의 녹조와 독소는 드러나지 않습니다. 차이가 없다는 말이 녹조가 없다는 말은 아닙니다.</li>
+<li>보를 연 효과는 세지 않았습니다. 오래 연 곳은 금강과 영산강의 몇 곳뿐이라 이 셈으로 가려내기 어렵습니다.</li>
+<li>홍수, 가뭄, 농업용수, 생물, 비용은 보지 않았습니다. 보를 두거나 여는 일이 옳은지에 대한 답이 아닙니다.</li>
+</ul>
+<h2>어떻게 셌나</h2>
+<p>보 대표지점은 대부분 2012년에 재기 시작해 옛 값이 없습니다. 그래서 보 구간 안에서 2000년 전부터 잰 본류 지점 26곳을 썼습니다. 지점마다 2000~2009년의 수질과 그 안의 흐름이 비슷한 하천 20곳을 전국 496곳에서 골라 가운데값과 견주었습니다. 셈법은 차이를 셈하기 전에 정했습니다. 다만 위쪽 네 지점의 BOD가 오른 것은 그 전에 이미 보았습니다.</p>
+<ul>
+<li><strong>가짜 시험:</strong> 보가 없던 2000~2004년과 2005~2009년을 똑같이 견주면 위쪽 네 보의 차이는 -1%입니다.</li>
+<li><strong>우연:</strong> 보가 없는 하천에서 번호가 이어진 이웃 여섯 곳을 5,000번 뽑아도 BOD가 이만큼 벌어진 적이 없습니다. 아래처럼 셈법을 바꾸면 많아야 2%입니다.</li>
+<li><strong>셈법 바꾸기:</strong> 견줄 곳의 수, 앞뒤 기간, 견줄 수계를 일곱 가지로 바꾸어도 위쪽 네 보는 +61~+71%, 나머지 열두 보는 -5~+9%입니다. 나머지 열두 보는 모두 우연과 가려낼 수 없었습니다.</li>
+<li>화학적산소요구량(COD)도 위쪽 네 보에서 높아졌지만, 바로 위 지점과 견준 차이는 해가 갈수록 작아져 결론에 넣지 않았습니다.</li>
+</ul>
+<p class="note">자료: <a href="https://water.nier.go.kr/web/waterMeasure?pMENU_NO=2">물환경정보시스템</a>(1997~2016년), <a href="https://www.data.go.kr/data/15111319/fileData.do">수질측정망</a>(2016~2025년). 발표의 원문은 구하지 못해 기사로 확인했습니다. 코드와 자세한 기록은 <a href="https://github.com/iamtalker/weir-water-compare">GitHub</a>에 있습니다. 하천마다의 긴 기록은 <a href="https://iamtalker.github.io/river-29-years/?s=2007A30">하천 스물아홉 해 기록</a>에서, 다른 환경 이야기는 <a href="https://iamtalker.github.io/earth-recovery/">모음 페이지</a>에서 볼 수 있습니다.</p>
+</main>
+<script>
+const R={"years":[[1997,20,1],[1998,-1,-7],[1999,-7,-9],[2000,16,0],[2001,7,8],[2002,-5,11],[2003,-13,-11],[2004,-5,-9],[2005,-7,-3],[2006,-14,-2],[2007,-1,3],[2008,1,-4],[2009,22,5],[2010,28,-9],[2011,30,-9],[2012,30,-5],[2013,82,-10],[2014,52,-5],[2015,60,3],[2016,93,13],[2017,75,9],[2018,71,23],[2019,80,8],[2020,71,-2],[2021,79,5],[2022,66,3],[2023,71,5],[2024,61,3],[2025,69,-4]],"weirs":[["강천보","한강",-19,-19,0,-26,-28,2],["여주보","한강",-31,-19,-15,-30,-25,-7],["이포보","한강",-24,-14,-12,-33,-34,2],["상주보","낙동강",48,0,49,-48,-39,-14],["낙단보","낙동강",97,2,93,-42,-44,5],["구미보","낙동강",82,2,78,-47,-40,-11],["칠곡보","낙동강",44,-12,63,-56,-47,-16],["강정고령보","낙동강",5,-17,28,-62,-44,-32],["달성보","낙동강",-18,-24,8,-77,-59,-43],["합천창녕보","낙동강",-27,-26,-2,-76,-50,-51],["창녕함안보","낙동강",-27,-23,-6,-73,-36,-58],["세종보","금강",-17,-27,14,-64,-31,-47],["공주보","금강",-10,-22,16,-53,-18,-43],["백제보","금강",-17,-18,1,-56,-21,-45],["승촌보","영산강",-28,-29,2,-79,-78,-1],["죽산보","영산강",-18,-27,12,-74,-71,-11]]};
+const $=i=>document.getElementById(i),sg=x=>x>0?'+'+x:''+x;
+let last='';$('list').innerHTML=R.weirs.map(([n,r,...x])=>(r!==last?`<tr><td class="r" colspan="7">${last=r}</td></tr>`:'')+`<tr><td>${n}</td>${x.map(z=>`<td>${sg(z)}%</td>`).join('')}</tr>`).join('');
+$('yrs').innerHTML=R.years.map(([t,a,b])=>`<tr><td>${t}</td><td>${sg(a)}%</td><td>${sg(b)}%</td></tr>`).join('');
+const Y=R.years,Y0=1997,N=28;
+function draw(){const W=Math.max(300,$('chart').clientWidth),H=300,L=46,Rr=W-14,T=14,B=H-34,x=t=>L+(t-Y0)/N*(Rr-L),y=v=>T+(105-v)/135*(B-T),p=i=>Y.map((r,k)=>(k?'L':'M')+x(r[0]).toFixed(1)+' '+y(r[i]).toFixed(1)).join('');
+let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="낙동강 위쪽 네 보는 2013년부터 비슷한 하천보다 50~90% 높고, 나머지 열두 보는 0 가까이에 머뭅니다. 값은 아래 표에 있습니다"><rect x="${x(2009.5)}" width="${x(2012.5)-x(2009.5)}" y="${T}" height="${B-T}" fill="var(--line)" opacity=".55"/>`;
+for(const v of[100,75,50,25,0,-25])s+=`<line x1="${L}" x2="${Rr}" y1="${y(v)}" y2="${y(v)}" stroke="${v?'var(--line)':'var(--sub)'}"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${sg(v)}%</text>`;
+for(const t of[2000,2005,2010,2015,2020,2025])s+=`<text x="${x(t)}" y="${B+20}" text-anchor="middle">${t}</text>`;
+s+=`<path d="${p(2)}" fill="none" stroke="var(--a)" stroke-width="2"/><path d="${p(1)}" fill="none" stroke="var(--b)" stroke-width="2"/><g id="cur"><line y1="${T}" y2="${B}" stroke="var(--sub)"/><circle r="4.5" fill="var(--b)" stroke="var(--bg)" stroke-width="2"/><circle r="4.5" fill="var(--a)" stroke="var(--bg)" stroke-width="2"/></g></svg>`;
+$('chart').innerHTML=s;const g=$('cur'),tip=$('tip');g.style.display='none';
+$('chart').onpointermove=e=>{const b=$('chart').getBoundingClientRect(),t=Math.max(Y0,Math.min(Y0+N,Math.round(((e.clientX-b.left)*W/b.width-L)/(Rr-L)*N+Y0))),r=Y[t-Y0];g.style.display='';const[l,c,d]=g.children;l.setAttribute('x1',x(t));l.setAttribute('x2',x(t));c.setAttribute('cx',x(t));c.setAttribute('cy',y(r[1]));d.setAttribute('cx',x(t));d.setAttribute('cy',y(r[2]));tip.hidden=false;tip.innerHTML=`${t}년<br>위쪽 네 보 ${sg(r[1])}%<br>나머지 열두 보 ${sg(r[2])}%`;const w=tip.offsetWidth,px=x(t)*b.width/W;tip.style.left=(px+w+14>b.width?px-w-12:px+12)+'px'};
+$('chart').onpointerleave=()=>{g.style.display='none';tip.hidden=true}}
+draw();addEventListener('resize',draw);
+</script>
+</body></html>
