@@ -59,6 +59,9 @@ class Page(unittest.TestCase):
         w, hi = self.R['weirs']['bod'], self.R['bod_spread'][1]; self.assertTrue(all(w[x][2] > hi for x in e.UPPER)); self.assertTrue(all(w[x][2] < hi for x in w if x not in e.UPPER))
         q = {r[0]: r[1] for r in self.R['years']}; self.has(f"2009년에 이미 {q[2009]}%", self.page); self.has(f"2013년에 {q[2013]}%", self.page); self.has(f"1997년({q[1997]}%)과 2000년({q[2000]}%)", self.page); self.assertTrue(all(27 < q[y] < 33 for y in (2010, 2011, 2012)))
 
+    def test_twin(self):
+        for a, x, b, y in self.R['twin']: self.has(f'{a} {x:.1f}와 {b} {y:.1f}', self.page); self.assertLess(abs(x / y - 1), .15)
+
     def test_data_line(self):
         d = json.loads(re.search(r'const R=(.*?);\n', self.page)[1]); self.assertEqual(d['years'], self.R['years']); self.assertEqual(len(d['weirs']), 16)
         for n, _, *x in d['weirs']: self.assertEqual(x, [round(a) for a in self.R['weirs']['bod'][n] + self.R['weirs']['tp'][n]])

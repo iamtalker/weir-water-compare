@@ -51,6 +51,8 @@ if __name__ == '__main__':
     up = [s for x in e.UPPER for s in e.WEIRS[x]]; ref = ['2007A10', '2003A40', '2003A50']
     g = lambda ss, ys: math.exp(st.mean(math.log(v[s, 'cod'][y]) for s in ss for y in ys if y in v[s, 'cod']))
     R['cod_ref'] = [round(g(up, ys) / g(ref, ys), 3) for ys in (A, range(2013, 2016), range(2016, 2019), range(2019, 2023), range(2023, 2026))]
+    # 다른 기관이 잰 보 대표지점과 이웃한 옛 지점의 BOD(2013~2022년 평균)
+    R['twin'] = [[x, m(s, 'bod', B), y, m(t, 'bod', B)] for x, s, y, t in (('낙단', '2009A05', '상주2', '2007A30'), ('선산', '2009A30', '산곡', '2009A20'))]
     (e.H / 'data').mkdir(exist_ok=True); (e.H / 'data/result.json').write_text(json.dumps(R, ensure_ascii=False, indent=1), 'utf-8')
     h = e.H / 'index.html'
     if h.exists():
